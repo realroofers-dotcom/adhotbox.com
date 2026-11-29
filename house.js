@@ -33,6 +33,8 @@
     { key: "stockfraudaudit", host: "stockfraudaudit.com", href: "https://stockfraudaudit.com/", logo: "https://stockfraudaudit.com/apple-touch-icon.png", name: "Stock Fraud Audit", words: "Lost money on a stock? A forensic review of dilution, broker problems and pump and dump.", bg: "#070b10", fg: "#e8edf2", acc: "#16c784" },
     { key: "nycfraudaudit", host: "nycfraudaudit.com", href: "https://nycfraudaudit.com/", logo: "https://nycfraudaudit.com/apple-touch-icon.png", name: "NYC Fraud Audit", words: "Forensic accounting for fraud cases in New York City and New York.", bg: "#fbfaf7", fg: "#17202a", acc: "#a8741d" },
     { key: "vegasforensicaudit", host: "vegasforensicaudit.com", href: "https://vegasforensicaudit.com/", logo: "https://vegasforensicaudit.com/apple-touch-icon.png", name: "Vegas Forensic Audit", words: "Forensic accounting for fraud cases in Las Vegas and Nevada.", bg: "#fbfaf7", fg: "#17202a", acc: "#1f4e79" },
+    /* p2logic-1a (2026-11-29, Mark: "create an ad on adhotbox and get this in everyone of our sites and on marknejmeh.com"): always on, every site */
+    { key: "p2logic", host: "p2logic.com", href: "https://p2logic.com/?src=HOUSE-AD", logo: "https://p2logic.com/logo.svg", name: "P2Logic.ai", words: "Think it through. Ask a what-if; get the IF / THEN steps and what to do next.", bg: "#0f1b3d", fg: "#ffffff", acc: "#14b8a6", always: true },
     { key: "marknejmeh", host: "marknejmeh.com", href: "https://marknejmeh.com/", logo: "https://marknejmeh.com/apple-touch-icon.png", name: "Mark Nejmeh", words: "The inventor and builder behind these sites, in his own words.", bg: "#f6f4ef", fg: "#1b1f23", acc: "#a3361f" }
   ];
   /* ?house_as=site.com previews the strip as that site would show it (for checking a page before it is pushed) */
@@ -89,7 +91,8 @@
   for (var i = rest.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = rest[i]; rest[i] = rest[j]; rest[j] = t; }
   /* house-1h (15 Nov 2026, Mark: "do we have every ad in these especially adhotbox and wall st domains. adhotbox should be on
      every page"): AdHotBox and Wall St Domains are always on (like Gigapoo); the strip holds 4, so one more rotates. */
-  var show = first.concat(rest).slice(0, (hs && hs.max) || 4);
+  /* p2logic-1a (2026-11-29): an always-on ad is never cut - the strip grows to fit them all (5 with P2Logic). */
+  var show = first.concat(rest).slice(0, Math.max((hs && hs.max) || 4, first.length));
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var css = ".hads1{max-width:1100px;margin:18px auto;padding:0 16px;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif}"
     + ".hads1 .lab{font:600 10.5px ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:0 0 6px}"
