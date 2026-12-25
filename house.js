@@ -66,6 +66,8 @@
       shellmkt: "Find out which shell companies are trading with Shell Market." } },
     /* Mark: "every site we have should be advertised through newsweed especially wallstdomains and all others" */
     "newsweed.com": { first: ["wallstdomains"], max: 4, words: {} },
+    /* house-1n (25 Dec 2026, Mark: "I definitely want ad Hotbox and Real Roofers on every page" of TrailShrinks): both pinned first */
+    "trailshrinks.com": { first: ["realroofers", "adhotbox"], max: 6, words: {} },
     /* house-1m (26 Nov 2026, Mark: "consider this a sister site for finance because money is the motivator always" /
        "wisesleuths should advertise 8k10q and warrantwire"). WiseSleuth is anonymous both sides, so it never shows the
        ads that carry the owner's name or telephone (marknejmeh, lasvegasroofrepair, realroofers). */
