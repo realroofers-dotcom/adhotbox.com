@@ -30,6 +30,8 @@
     { key: "lasvegasroofrepair", host: "lasvegasroofrepair.com", href: "https://lasvegasroofrepair.com/", logo: "https://lasvegasroofrepair.com/logo.png", name: "Las Vegas Roof Repair", words: "GUARANTEED ROOF REPAIR CLEAN AND FAST call Mark 702-544-2002",   /* Mark's words, 2026-11-21 */ bg: "#fff7ed", fg: "#1f2937", acc: "#c2410c" },
     /* house-1o (25 Dec 2026, Mark: "as many places as possible"): Real Roofers is always on, every site except WiseSleuth (its never list) */
     { key: "realroofers", host: "realroofers.com", href: "https://realroofers.com/", logo: "https://realroofers.com/apple-touch-icon.png", name: "Real Roofers", words: "Roof repairs, new roofs, skylights and waterproofing.", bg: "#EAF5FF", fg: "#1D2A31", acc: "#E07B24", always: true },
+    /* trailshrinks-1a (26 Dec 2026, launch day): TrailShrinks is live, so it joins the rotation in its own colours and words */
+    { key: "trailshrinks", host: "trailshrinks.com", href: "https://trailshrinks.com/?src=HOUSE-AD", logo: "https://jobcreation.us/trailshrinks-logo-sm.png", name: "TrailShrinks", words: "Free speech hiking. Everybody talks, everybody listens.", bg: "#f7f6f1", fg: "#173e32", acc: "#c9744f" },
     { key: "magkinetics", host: "magkinetics.com", href: "https://magkinetics.com/", logo: "https://magkinetics.com/apple-touch-icon.png", name: "MagKinetics", words: "An invention that makes electricity from moving traffic.", bg: "#f6f8f5", fg: "#13221a", acc: "#2f8f2a" },
     { key: "stockfraudaudit", host: "stockfraudaudit.com", href: "https://stockfraudaudit.com/", logo: "https://stockfraudaudit.com/apple-touch-icon.png", name: "Stock Fraud Audit", words: "Lost money on a stock? A forensic review of dilution, broker problems and pump and dump.", bg: "#070b10", fg: "#e8edf2", acc: "#16c784" },
     { key: "nycfraudaudit", host: "nycfraudaudit.com", href: "https://nycfraudaudit.com/", logo: "https://nycfraudaudit.com/apple-touch-icon.png", name: "NYC Fraud Audit", words: "Forensic accounting for fraud cases in New York City and New York.", bg: "#fbfaf7", fg: "#17202a", acc: "#a8741d" },
@@ -68,7 +70,7 @@
     /* Mark: "every site we have should be advertised through newsweed especially wallstdomains and all others" */
     "newsweed.com": { first: ["wallstdomains"], max: 4, words: {} },
     /* house-1n (25 Dec 2026, Mark: "I definitely want ad Hotbox and Real Roofers on every page" of TrailShrinks): both pinned first */
-    "trailshrinks.com": { first: ["realroofers", "adhotbox"], max: 6, words: {} },
+    "trailshrinks.com": { first: ["realroofers", "adhotbox"], max: 6, label: "Our sponsor", words: {} },   /* 26 Dec 2026, Mark: "advertisers should be listed as our sponsors" */
     /* house-1m (26 Nov 2026, Mark: "consider this a sister site for finance because money is the motivator always" /
        "wisesleuths should advertise 8k10q and warrantwire"). WiseSleuth is anonymous both sides, so it never shows the
        ads that carry the owner's name or telephone (marknejmeh, lasvegasroofrepair, realroofers). */
@@ -79,6 +81,7 @@
   var FINANCE = ["8k10q.com", "warrantwire.com", "shellmkt.com", "triggeredshort.com", "stockfraudaudit.com", "nycfraudaudit.com", "vegasforensicaudit.com", "wisesleuth.com"];
   var MEET = { words: "Every stockholder meeting, with directions. Meet other owners there.", href: "https://gigapoo.com/meetings.html" };
   var hs = HOST[here] || null;
+  var LAB = (hs && hs.label) || "Advertisement";
   var pool = ADS.filter(function (a) { return here.indexOf(a.host) < 0 && !(hs && hs.never && hs.never.indexOf(a.key) > -1); }).map(function (a) {
     var c = {}; for (var k in a) c[k] = a[k];
     if (hs && hs.words[a.key]) c.words = hs.words[a.key];
@@ -114,7 +117,7 @@
     if (!show.length || document.querySelector(".hads1")) return;
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     var box = document.createElement("aside"); box.className = "hads1"; box.setAttribute("aria-label", "Advertisement");
-    box.innerHTML = '<p class="lab">Advertisement &middot; via AdHotBox</p><div class="row">' + show.map(function (a) {
+    box.innerHTML = '<p class="lab">' + LAB + ' &middot; via AdHotBox</p><div class="row">' + show.map(function (a) {
       return '<a' + (a.holiday ? ' class="hol"' : '') + ' href="' + a.href + '" style="--bg:' + a.bg + ';--fg:' + a.fg + ';--acc:' + a.acc + '"><img src="' + a.logo + '" alt="' + esc(a.name) + ' logo" width="46" height="46"><span><b>' + esc(a.name) + '</b><small>' + esc(a.words) + '</small></span><span class="go">&rarr;</span></a>';
     }).join("") + '</div>';
     var slot = document.querySelector("[data-house-ads]"), foot = document.querySelector("footer");
@@ -144,10 +147,13 @@
     + "@keyframes hsnow2{0%{transform:translateY(-6px)}100%{transform:translateY(70px)}}"
     + "@media (prefers-reduced-motion:reduce){.hin .hol:after{animation:none}}"
     + "@media (max-width:520px){.hin a{flex-wrap:wrap}.hin .go{margin-left:0}}";
+  /* house-1p (26 Dec 2026, Mark: "make sure that you have a real roofers advertisement on every page not just at the bottom"):
+     <div data-house-inline="realroofers"></div> always shows that one ad; a paid placement never replaces it. */
+  var pinnedAd = function (box) { var k = box.getAttribute("data-house-inline"); return k ? pool.filter(function (a) { return a.key === k; })[0] : null; };
   function houseInline(box, i) {
     /* the in-between spaces carry on where the strip stopped, so a page shows as many different sites as it has spaces */
-    var a = order[(i + (document.querySelector(".hads1") ? show.length : 0)) % order.length]; if (!a) return;
-    box.innerHTML = '<p class="lab">Advertisement &middot; via AdHotBox</p><a' + (a.holiday ? ' class="hol"' : '') + ' href="' + a.href + '" style="--bg:' + a.bg + ';--fg:' + a.fg + ';--acc:' + a.acc + '"><img src="' + a.logo + '" alt="' + esc(a.name) + ' logo" width="54" height="54"><span><b>' + esc(a.name) + '</b><small>' + esc(a.words) + '</small></span><span class="go">Visit &rarr;</span></a>';
+    var a = pinnedAd(box) || order[(i + (document.querySelector(".hads1") ? show.length : 0)) % order.length]; if (!a) return;
+    box.innerHTML = '<p class="lab">' + LAB + ' &middot; via AdHotBox</p><a' + (a.holiday ? ' class="hol"' : '') + ' href="' + a.href + '" style="--bg:' + a.bg + ';--fg:' + a.fg + ';--acc:' + a.acc + '"><img src="' + a.logo + '" alt="' + esc(a.name) + ' logo" width="54" height="54"><span><b>' + esc(a.name) + '</b><small>' + esc(a.words) + '</small></span><span class="go">Visit &rarr;</span></a>';
   }
   function paidInline(box, ad) {
     var q = "c=" + encodeURIComponent(ad.code) + "&site=" + encodeURIComponent(here) + "&shape=inline";
@@ -196,10 +202,11 @@
     var slots = document.querySelectorAll("[data-house-inline]:not([data-done])"); if (!slots.length) return;
     if (!styled) { styled = true; var st = document.createElement("style"); st.textContent = css2; document.head.appendChild(st); }
     Array.prototype.forEach.call(slots, function (box) {
-      var i = count++;
+      var pin = pinnedAd(box), i = pin ? 0 : count++;
       box.setAttribute("data-done", "1");
       box.className = (box.className ? box.className + " " : "") + "hin" + (box.hasAttribute("data-mini") ? " mini" : ""); box.setAttribute("aria-label", "Advertisement");
       houseInline(box, i);   /* shown at once; replaced if a paid placement answers */
+      if (pin) return;
       fetch(API + "?serve=1&site=" + encodeURIComponent(here) + "&shape=inline")
         .then(function (r) { return r.json(); })
         .then(function (d) { var ad = d && d.ok && d.ads && d.ads[0]; if (ad && ad.kind !== "house" && ad.kind !== "demo") paidInline(box, ad); })
