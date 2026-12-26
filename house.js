@@ -71,6 +71,8 @@
     "newsweed.com": { first: ["wallstdomains"], max: 4, words: {} },
     /* house-1n (25 Dec 2026, Mark: "I definitely want ad Hotbox and Real Roofers on every page" of TrailShrinks): both pinned first */
     "trailshrinks.com": { first: ["realroofers", "adhotbox"], max: 6, label: "Our sponsor", words: {} },   /* 26 Dec 2026, Mark: "advertisers should be listed as our sponsors" */
+    /* house-1q (26 Dec 2026, Mark: "make sure we have some ads on nejmehvstheriva especially adhotbox and wallstdomains and trailshrinks"): the three first */
+    "nejmehvstheriva.com": { first: ["adhotbox", "wallstdomains", "trailshrinks"], max: 6, words: {} },
     /* house-1m (26 Nov 2026, Mark: "consider this a sister site for finance because money is the motivator always" /
        "wisesleuths should advertise 8k10q and warrantwire"). WiseSleuth is anonymous both sides, so it never shows the
        ads that carry the owner's name or telephone (marknejmeh, lasvegasroofrepair, realroofers). */
