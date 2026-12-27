@@ -18,7 +18,7 @@
     { key: "adhotbox",  host: "adhotbox.com",   href: "https://adhotbox.com/advertise.html", logo: "https://adhotbox.com/apple-touch-icon.png",  name: "AdHotBox",      words: "Low-cost ads on local websites, from $20 a month. Pick a town or a subject.", bg: "#F2F4F8", fg: "#0C1220", acc: "#FF4A00", always: true },
     /* house-1f (15 Nov 2026, Mark: "every site we have should be advertised through newsweed especially wallstdomains and all others").
        Logos are each site's own icon; colours read from each site's own stylesheet. Not here (Mark's call): nejmehvstheriva.com (the court site). */
-    { key: "wallstdomains", host: "wallstdomains.com", href: "https://wallstdomains.com/", logo: "https://wallstdomains.com/apple-touch-icon.png", always: true, name: "Wall St Domains", words: "Websites and domain names for sale. List yours: no commission, just $9 a year.",   /* Mark 15 Nov: "wallstdomains.com List No commission/just $15 per month completed projects too"; price -> $9 a year (Mark 12/27/2026) */ bg: "#0f172a", fg: "#ffffff", acc: "#e8b230" },
+    { key: "wallstdomains", host: "wallstdomains.com", href: "https://wallstdomains.com/", logo: "https://wallstdomains.com/apple-touch-icon.png", always: true, name: "Wall St Domains", words: "Websites and domain names for sale. List yours: no commission, from $3 a year each.",   /* Mark 15 Nov: "wallstdomains.com List No commission/just $15 per month completed projects too"; price -> $6 a year, $4 each at 10 or more, $3 each over 100 (Mark 12/27/2026) */ bg: "#0f172a", fg: "#ffffff", acc: "#e8b230" },
     { key: "triggeredshort", host: "triggeredshort.com", href: "https://triggeredshort.com/", logo: "https://triggeredshort.com/favicon.png", name: "Triggered Short", words: "The theory of how warrant deals and good news can work against shareholders.", bg: "#fbfaf6", fg: "#1a1a17", acc: "#b8321f" },
     { key: "jobcreation", host: "jobcreation.us", href: "https://jobcreation.us/", logo: "https://jobcreation.us/apple-touch-icon.png", name: "JobCreation.us", words: "Where federal contract money lands, and the jobs it pays for.", bg: "#ffffff", fg: "#1b1f23", acc: "#1f4e79" },
     { key: "achplug", host: "achplug.com", href: "https://achplug.com/", logo: "https://achplug.com/apple-touch-icon.png", name: "ACHplug", words: "Take payments straight from the bank by ACH. No card processor, no percentage fees.", bg: "#F7F9F6", fg: "#17251F", acc: "#1E6B4E" },
@@ -53,7 +53,7 @@
   if (Date.now() < HOLIDAY_END) ADS.forEach(function (a) {
     if (a.key !== "wallstdomains") return;
     a.name = "Wall St Domains · Black Friday Holiday Sale";
-    a.words = "🎄 List your domain FREE for 6 months. No commission. Then $9 a year. Ends Jan 2 ❄️";
+    a.words = "🎄 List your domains FREE for 6 months. No commission. Then from $3 a year each. Ends Jan 2 ❄️";
     a.href = "https://wallstdomains.com/list-domain";
     a.bg = "linear-gradient(135deg,#b3001b 0%,#7a0012 48%,#0b5d1e 100%)"; a.fg = "#ffffff"; a.acc = "#f5c542";
     a.holiday = true; a.always = true;
